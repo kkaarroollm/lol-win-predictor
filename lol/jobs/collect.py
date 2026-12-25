@@ -1,5 +1,4 @@
 import argparse
-import os
 import random
 import sys
 import time
@@ -7,8 +6,9 @@ from collections import Counter
 from datetime import UTC, date, datetime, timedelta
 from typing import Protocol
 
-from lol.config import MATCHES, REPORTS
+from lol.config import PATHS, RiotSettings
 from lol.riot import SKIP_REASONS, RiotApiError, RiotClient, minute_ten, skip_reason
+from lol.schemas import CollectReport
 from lol.storage import known_match_ids, save_rows
 
 SAVE_EVERY = 50
@@ -33,7 +33,7 @@ def collect(
     minutes: float,
     pages: int = 1,
     seed: int | None = None,
-) -> dict:
+) -> CollectReport:
     started = datetime.now(UTC)
     deadline = time.monotonic() + minutes * 60
     seen = known_match_ids(folder)
@@ -61,12 +61,13 @@ def collect(
                 print(f"stored {counts[STORED]} matches")
     save_rows(rows, folder)
 
-    return {
-        "started": started,
-        "since": since,
-        "minutes": round((datetime.now(UTC) - started).total_seconds() / 60, 1),
-        "players": len(players),
-    } | {outcome: counts[outcome] for outcome in OUTCOMES}
+    return CollectReport(
+        started=started,
+        since=since,
+        minutes=round((datetime.now(UTC) - started).total_seconds() / 60, 1),
+        players=len(players),
+        outcomes={outcome: counts[outcome] for outcome in OUTCOMES},
+    )
 
 
 def fetch(client: MatchSource, match_id: str, rows: list[dict]) -> str:
@@ -88,22 +89,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=1_000_000, help="max new matches")
     parser.add_argument("--minutes", type=float, default=13, help="time budget")
     parser.add_argument("--pages", type=int, default=1, help="pages per division")
-    parser.add_argument("--out", default=MATCHES)
-    parser.add_argument("--reports", default=REPORTS)
+    parser.add_argument("--out", default=PATHS.matches)
+    parser.add_argument("--reports", default=PATHS.reports)
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    api_key = os.environ.get("RIOT_API_KEY")
-    if not api_key:
-        sys.exit("RIOT_API_KEY is not set, run with: uv run --env-file .env")
+    api_key = RiotSettings().api_key
+    if api_key is None:
+        sys.exit("RIOT_API_KEY is not set, put it in .env")
     since = args.since or (datetime.now(UTC) - timedelta(days=1)).date()
     start = datetime(since.year, since.month, since.day, tzinfo=UTC)
-    client = RiotClient(api_key)
+    client = RiotClient(api_key.get_secret_value())
     report = collect(client, args.out, start, args.limit, args.minutes, args.pages)
-    save_rows([report], args.reports)
-    for key, value in report.items():
+    save_rows([report.row()], args.reports)
+    for key, value in report.row().items():
         print(f"{key:>24}: {value}")
 
 

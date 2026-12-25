@@ -31,11 +31,14 @@ def test_collect_saves_new_usable_matches_once(tmp_path):
     since = datetime(2026, 12, 20, tzinfo=UTC)
     riot = FakeRiot()
     first = collect(riot, folder, since, limit=100, minutes=1)
-    assert (first["stored"], first["shorter than 15 minutes"]) == (3, 1)
-    assert first["already stored"] == 1
+    assert (first.outcomes["stored"], first.outcomes["shorter than 15 minutes"]) == (
+        3,
+        1,
+    )
+    assert first.outcomes["already stored"] == 1
     assert known_match_ids(folder) == {"EUW1_1", "EUW1_3", "EUW1_4"}
     second = collect(riot, folder, since, limit=100, minutes=1)
-    assert (second["stored"], second["already stored"]) == (0, 4)
+    assert (second.outcomes["stored"], second.outcomes["already stored"]) == (0, 4)
     assert riot.timelines == 3
     assert load_rows(folder).height == 3
 
@@ -43,4 +46,6 @@ def test_collect_saves_new_usable_matches_once(tmp_path):
 def test_collect_stops_at_the_limit(tmp_path):
     folder = str(tmp_path / "matches")
     since = datetime(2026, 12, 20, tzinfo=UTC)
-    assert collect(FakeRiot(), folder, since, limit=1, minutes=1)["stored"] == 1
+    assert (
+        collect(FakeRiot(), folder, since, limit=1, minutes=1).outcomes["stored"] == 1
+    )

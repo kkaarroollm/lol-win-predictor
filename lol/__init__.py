@@ -1,13 +1,12 @@
-from lol.config import ASSETS, BLUE_COLOR, MATCHES, MODELS, RED_COLOR, REPORTS
+from lol.config import ASSETS, BLUE_COLOR, PATHS, RED_COLOR, TRAINING
 from lol.storage import known_match_ids, load_rows, save_rows
 
 __all__ = [
     "ASSETS",
     "BLUE_COLOR",
-    "MATCHES",
-    "MODELS",
+    "PATHS",
     "RED_COLOR",
-    "REPORTS",
+    "TRAINING",
     "known_match_ids",
     "load_rows",
     "save_rows",

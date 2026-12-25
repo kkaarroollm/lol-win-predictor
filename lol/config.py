@@ -1,15 +1,40 @@
-import os
 from pathlib import Path
 
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
 ROOT = Path(__file__).resolve().parents[1]
-MATCHES = os.environ.get("LOL_MATCHES", str(ROOT / "data" / "matches"))
-REPORTS = os.environ.get("LOL_REPORTS", str(ROOT / "data" / "reports"))
-MODELS = Path(os.environ.get("LOL_MODELS", ROOT / "models"))
 ASSETS = ROOT / "assets"
-
-SEED = 42
-TEST_SHARE = 0.2
-MIN_MATCHES = 500
-
 BLUE_COLOR = "#1e6fd9"
 RED_COLOR = "#d13447"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix="LOL_", env_file=ROOT / ".env", extra="ignore"
+    )
+
+
+class PathSettings(Settings):
+    matches: str = str(ROOT / "data" / "matches")
+    reports: str = str(ROOT / "data" / "reports")
+    models: Path = ROOT / "models"
+
+
+class TrainingSettings(Settings):
+    seed: int = 42
+    test_share: float = 0.2
+    min_matches: int = 500
+    tolerance: float = 0.01
+
+
+class RiotSettings(Settings):
+    model_config = SettingsConfigDict(
+        env_prefix="RIOT_", env_file=ROOT / ".env", extra="ignore"
+    )
+
+    api_key: SecretStr | None = None
+
+
+PATHS = PathSettings()
+TRAINING = TrainingSettings()
