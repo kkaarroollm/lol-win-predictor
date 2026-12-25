@@ -1,6 +1,23 @@
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel
+
+from lol.stats import Level
+
+
+class Scores(BaseModel):
+    accuracy: float
+    roc_auc: float
+
+
+class TrainingReport(BaseModel):
+    matches: int
+    test_games: int
+    patches: list[str]
+    first_game: date
+    last_game: date
+    levels: dict[Level, Scores]
+    models: dict[str, Scores]
 
 
 class CollectReport(BaseModel):

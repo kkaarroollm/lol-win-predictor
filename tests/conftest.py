@@ -53,5 +53,8 @@ def synthetic_matches(count: int = 800, seed: int = 0) -> list[dict]:
 
 
 @pytest.fixture(scope="session", autouse=True)
-def stored_matches():
+def trained_models():
+    from lol.jobs.train import train
+
     save_rows(synthetic_matches(), os.environ["LOL_MATCHES"])
+    return train()
