@@ -1,0 +1,11 @@
+<div class="result">
+  <div class="sides">
+    <span class="side blue-text"><img src="{{ blue_nexus }}" height="34" alt="">blue side</span>
+    <span class="verdict {{ tone }}-text">{{ verdict }}</span>
+    <span class="side red-text">red side<img src="{{ red_nexus }}" height="34" alt=""></span>
+  </div>
+  <div class="bar">
+    <div class="blue" style="width: {{ blue }}%">blue {{ blue }}%</div>
+    <div class="red">{{ 100 - blue }}% red</div>
+  </div>
+</div>

@@ -1,0 +1,119 @@
+h1, h2, h3 {
+  color: var(--gold) !important;
+  letter-spacing: 0.08rem;
+}
+
+:root {
+  --gold: #c8aa6e;
+  --gold-dark: #785a28;
+  --text: #f0e6d2;
+  --navy: #0a1428;
+  --night: #010a13;
+  --blue: #1e6fd9;
+  --red: #d13447;
+}
+
+.banner {
+  position: relative;
+  height: 210px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 14px;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+}
+
+.banner .shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #010a13f0 0%, #010a1366 55%, #010a1300 100%);
+}
+
+.banner .title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  text-align: center;
+}
+
+.banner h1 {
+  margin: 0;
+  padding: 0;
+  font: 700 2.1rem Georgia, serif;
+  letter-spacing: 0.35rem;
+}
+
+.banner .subtitle {
+  margin: 2px 0 8px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.banner .ranks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  color: var(--text);
+  font-size: 0.85rem;
+  letter-spacing: 0.2rem;
+}
+
+.result {
+  padding: 18px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--navy), var(--night));
+}
+
+.result .sides {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.result .side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+.result .verdict {
+  font: 700 1.3rem Georgia, serif;
+}
+
+.result .bar {
+  display: flex;
+  height: 46px;
+  border: 1px solid var(--gold-dark);
+  border-radius: 8px;
+  overflow: hidden;
+  color: white;
+  font: 700 1.15rem sans-serif;
+}
+
+.result .bar div {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+.result .bar .blue {
+  background: linear-gradient(90deg, #0b3d91, var(--blue));
+}
+
+.result .bar .red {
+  flex: 1;
+  justify-content: flex-end;
+  background: linear-gradient(90deg, var(--red), #7a0f1f);
+}
+
+.blue-text { color: var(--blue); }
+.red-text { color: var(--red); }
+.gold-text { color: var(--gold); }

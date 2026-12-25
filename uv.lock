@@ -958,6 +958,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "boto3" },
+    { name = "jinja2" },
     { name = "joblib" },
     { name = "polars" },
     { name = "pydantic" },
@@ -983,6 +984,7 @@ notebooks = [
 [package.metadata]
 requires-dist = [
     { name = "boto3", specifier = ">=1.45.8" },
+    { name = "jinja2", specifier = ">=3.1.6" },
     { name = "joblib" },
     { name = "polars" },
     { name = "pydantic", specifier = ">=2.14.4" },
