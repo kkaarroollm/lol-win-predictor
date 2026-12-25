@@ -28,6 +28,12 @@ class TrainingSettings(Settings):
     tolerance: float = 0.01
 
 
+class AwsSettings(Settings):
+    models_uri: str = ""
+    riot_key_parameter: str = "/lol/riot-api-key"
+    collect_minutes: float = 13
+
+
 class RiotSettings(Settings):
     model_config = SettingsConfigDict(
         env_prefix="RIOT_", env_file=ROOT / ".env", extra="ignore"
@@ -38,3 +44,4 @@ class RiotSettings(Settings):
 
 PATHS = PathSettings()
 TRAINING = TrainingSettings()
+AWS = AwsSettings()

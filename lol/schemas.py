@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from typing import Literal
 
 from pydantic import BaseModel
 
@@ -29,3 +30,7 @@ class CollectReport(BaseModel):
 
     def row(self) -> dict:
         return self.model_dump(exclude={"outcomes"}) | self.outcomes
+
+
+class JobEvent(BaseModel):
+    job: Literal["collect", "train"]

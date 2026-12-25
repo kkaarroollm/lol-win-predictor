@@ -5,6 +5,7 @@ description = "Predicts the winner of a League of Legends ranked game from its f
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "boto3>=1.45.8",
     "joblib",
     "polars",
     "pydantic>=2.14.4",
