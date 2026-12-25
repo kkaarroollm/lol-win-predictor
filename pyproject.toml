@@ -1,0 +1,51 @@
+[project]
+name = "lol-win-predictor"
+version = "0.1.0"
+description = "Predicts the winner of a League of Legends ranked game from its first 10 minutes"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "joblib",
+    "polars",
+    "requests>=2.34.2",
+    "scikit-learn",
+    "streamlit",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "pytest",
+    "ruff",
+    "ty",
+    "types-requests>=2.33.0.20261030",
+]
+notebooks = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.7.0",
+]
+
+[tool.uv]
+package = true
+default-groups = ["dev", "notebooks"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["lol"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
