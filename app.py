@@ -14,6 +14,7 @@ from lol import (
     load_rows,
     ui,
 )
+from lol.design import system_design
 from lol.schemas import TrainingReport
 
 st.set_page_config(page_title="lol win predictor", layout="centered")
@@ -80,6 +81,7 @@ with predict:
         ui.effect_chart(predictor.effects(values))
 
 with design:
+    system_design()
     st.markdown("### the model")
     report = cached_report(model_version())
     st.write(

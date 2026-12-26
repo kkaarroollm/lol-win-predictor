@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 560" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c8aa6e"/>
+    </marker>
+  </defs>
+  <rect x="30" y="150" width="860" height="390" rx="14" fill="#0a142880" stroke="#c8aa6e" stroke-dasharray="6 4"/>
+  <text x="48" y="176" fill="#c8aa6e" font-size="13" font-weight="700">AWS eu-north-1</text>
+
+  {% for service in services %}
+  <image href="{{ service.icon }}" x="{{ service.x - 28 }}" y="{{ service.y - 30 }}" width="56" height="56"/>
+  <text x="{{ service.x }}" y="{{ service.y + 44 }}" fill="#f0e6d2" font-size="14" font-weight="700" text-anchor="middle">{{ service.title }}</text>
+  <text x="{{ service.x }}" y="{{ service.y + 60 }}" fill="#a09b8c" font-size="11" text-anchor="middle">{{ service.subtitle }}</text>
+  {% endfor %}
+
+  {% for box in outside %}
+  <rect x="{{ box.x - 62 }}" y="{{ box.y - 26 }}" width="124" height="52" rx="10" fill="#0a1428" stroke="#c8aa6e"/>
+  <text x="{{ box.x }}" y="{{ box.y - 3 }}" fill="#f0e6d2" font-size="14" font-weight="700" text-anchor="middle">{{ box.title }}</text>
+  <text x="{{ box.x }}" y="{{ box.y + 13 }}" fill="#a09b8c" font-size="11" text-anchor="middle">{{ box.subtitle }}</text>
+  {% endfor %}
+
+  {% for arrow in arrows %}
+  <line x1="{{ arrow.start[0] }}" y1="{{ arrow.start[1] }}" x2="{{ arrow.end[0] }}" y2="{{ arrow.end[1] }}"
+        stroke="#c8aa6e" stroke-width="2" marker-end="url(#arrow)"{% if arrow.dashed %} stroke-dasharray="4 4"{% endif %}/>
+  {% if arrow.step %}
+  <circle cx="{{ arrow.label_at[0] - arrow.label|length * 3 - 14 }}" cy="{{ arrow.label_at[1] - 4 }}" r="9" fill="#c8aa6e"/>
+  <text x="{{ arrow.label_at[0] - arrow.label|length * 3 - 14 }}" y="{{ arrow.label_at[1] }}" fill="#010a13" font-size="11" font-weight="700" text-anchor="middle">{{ arrow.step }}</text>
+  {% endif %}
+  <text x="{{ arrow.label_at[0] }}" y="{{ arrow.label_at[1] }}" fill="#c8aa6e" font-size="11" text-anchor="middle">{{ arrow.label }}</text>
+  {% endfor %}
+</svg>

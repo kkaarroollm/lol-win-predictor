@@ -49,6 +49,11 @@ def test_real_game_can_be_loaded():
     assert any("in the real game" in m.value for m in app.markdown)
 
 
+def test_how_it_works_shows_the_diagram():
+    app = run_app()
+    assert any("system design" in h.proto.body for h in app.get("html"))
+
+
 def test_app_waits_for_a_model(monkeypatch, tmp_path):
     monkeypatch.setattr("lol.config.PATHS.models", tmp_path)
     app = run_app()
