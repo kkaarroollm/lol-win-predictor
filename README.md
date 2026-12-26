@@ -25,6 +25,8 @@ Features are blue minus red for every stat (`lol/features.py`, shared by trainin
 - standard (6 stats)
 - full (12 stats)
 
+The weights cannot be negative (`lol/regression.py`), so a bigger lead never lowers the chance of the team that has it. Without that, kills and towers got small negative weights, because gold already counts them.
+
 Training holds out 20% of games and compares the models with a constant baseline and gradient boosting.
 
 ## Running locally

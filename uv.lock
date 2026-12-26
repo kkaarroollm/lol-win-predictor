@@ -965,6 +965,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "requests" },
     { name = "scikit-learn" },
+    { name = "scipy" },
     { name = "streamlit" },
 ]
 
@@ -991,6 +992,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.16.4" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "scikit-learn" },
+    { name = "scipy", specifier = ">=1.18.1" },
     { name = "streamlit" },
 ]
 

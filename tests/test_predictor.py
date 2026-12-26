@@ -29,6 +29,12 @@ def test_gold_lead_helps_blue():
     assert predictor.blue_chance({"gold": -5000}) < 0.2
 
 
+def test_no_lead_lowers_the_chance_of_blue():
+    for level in Level:
+        weights = WinPredictor.load(level).pipeline[-1].coef_[0]
+        assert (weights >= 0).all(), level
+
+
 def test_effects_name_every_stat_of_the_level():
     predictor = WinPredictor.load(Level.STANDARD)
     values = {stat.name: 1.0 for stat in predictor.stats}

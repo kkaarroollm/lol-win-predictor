@@ -5,12 +5,12 @@ from typing import Self
 import joblib
 import numpy as np
 import polars as pl
-from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from lol.config import PATHS
+from lol.regression import NonNegativeLogisticRegression
 from lol.schemas import Scores, TrainingReport
 from lol.stats import LEVELS, Level, Stat
 
@@ -33,7 +33,7 @@ class WinPredictor:
 
     @classmethod
     def create(cls, level: Level) -> Self:
-        model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))
+        model = make_pipeline(StandardScaler(), NonNegativeLogisticRegression())
         return cls(level, model)
 
     @classmethod
