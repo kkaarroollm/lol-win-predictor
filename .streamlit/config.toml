@@ -9,3 +9,6 @@ font = "serif"
 
 [client]
 toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

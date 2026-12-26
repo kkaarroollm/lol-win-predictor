@@ -31,7 +31,7 @@ class TrainingSettings(Settings):
 class AwsSettings(Settings):
     models_uri: str = ""
     riot_key_parameter: str = "/lol/riot-api-key"
-    collect_minutes: float = 13
+    collect_minutes: float = 12
 
 
 class RiotSettings(Settings):
