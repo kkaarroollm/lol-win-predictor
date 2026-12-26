@@ -35,7 +35,7 @@ SERVICES = [
     Box(300, 260, "collect job", "Lambda", aws("lambda")),
     Box(490, 260, "S3", "games, reports, models", aws("s3")),
     Box(650, 260, "ECS Fargate", "this Streamlit app", aws("fargate")),
-    Box(810, 260, "Load Balancer", "public address", aws("elb")),
+    Box(810, 260, "Load Balancer", "HTTPS, ACM certificate", aws("elb")),
     Box(110, 440, "CloudWatch", "logs and alarms", aws("cloudwatch")),
     Box(300, 440, "SSM Parameter Store", "Riot API key, encrypted", aws("ssm")),
     Box(490, 440, "train job", "Lambda, 03:30", aws("lambda")),
@@ -43,7 +43,7 @@ SERVICES = [
 ]
 OUTSIDE = [
     Box(300, 70, "Riot Games API", "League-V4, Match-V5"),
-    Box(985, 260, "you", "browser"),
+    Box(985, 260, "you", "browser, via Cloudflare"),
     Box(985, 440, "GitHub Actions", "tests, terraform, build"),
 ]
 ARROWS = [
