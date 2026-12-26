@@ -14,10 +14,12 @@ variable "image_tag" {
   default     = "latest"
 }
 
-variable "github_repository" {
-  description = "owner/name allowed to deploy from GitHub Actions"
+# the repository uses immutable subjects, so the token names owner and repo with their ids
+# (gh api repos/OWNER/REPO/actions/oidc/customization/sub)
+variable "github_subject" {
+  description = "subject prefix of the GitHub OIDC token for this repository"
   type        = string
-  default     = "kkaarroollm/lol-win-predictor"
+  default     = "repo:kkaarroollm@120345651/lol-win-predictor@1511289680"
 }
 
 variable "domain" {
